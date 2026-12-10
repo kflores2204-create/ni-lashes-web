@@ -395,6 +395,10 @@ export async function adminSignIn(email, password) {
   if (!supabase) throw new Error('Supabase no esta configurado');
   const { error } = await supabase.auth.signInWithPassword({ email, password });
   if (error) throw new Error('Correo o contrasena incorrectos');
+  if (!(await hasAdminSession())) {
+    await supabase.auth.signOut();
+    throw new Error('Esta cuenta no tiene acceso al panel');
+  }
   return true;
 }
 
@@ -402,10 +406,22 @@ export async function adminSignOut() {
   if (supabase) await supabase.auth.signOut();
 }
 
+export async function adminSignInGoogle() {
+  if (!supabase) throw new Error('Supabase no esta configurado');
+  const { error } = await supabase.auth.signInWithOAuth({
+    provider: 'google',
+    options: { redirectTo: `${window.location.origin}/#admin` }
+  });
+  if (error) throw new Error(error.message);
+}
+
+// Hay sesion Y la cuenta esta en la lista de administradoras (funcion es_admin)
 export async function hasAdminSession() {
   if (!supabase) return false;
   const { data } = await supabase.auth.getSession();
-  return Boolean(data?.session);
+  if (!data?.session) return false;
+  const { data: esAdmin } = await supabase.rpc('es_admin');
+  return esAdmin === true;
 }
 
 // --- 6. RECORDATORIOS POR WHATSAPP (sin costo, envio con un clic) ---

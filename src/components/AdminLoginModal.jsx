@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Lock, KeyRound, Mail, X, AlertCircle } from 'lucide-react';
-import { BUSINESS_CONFIG, adminSignIn } from '../services/api';
+import { BUSINESS_CONFIG, adminSignIn, adminSignInGoogle } from '../services/api';
 
 export default function AdminLoginModal({ isOpen, onClose, onLoginSuccess }) {
   const [email, setEmail] = useState('');
@@ -72,6 +72,11 @@ export default function AdminLoginModal({ isOpen, onClose, onLoginSuccess }) {
               <span>{error}</span>
             </div>
           )}
+          <button type="button" onClick={() => adminSignInGoogle().catch(err => setError(err.message))}
+            className="w-full py-2.5 bg-white hover:bg-stone-50 border border-stone-300 text-stone-800 font-semibold text-xs rounded-xl transition-all">
+            Continuar con Google
+          </button>
+          <div className="text-center text-[10px] text-stone-400">o con correo y contraseña</div>
           <button type="submit" disabled={loading}
             className="w-full py-2.5 bg-stone-900 hover:bg-stone-800 disabled:opacity-50 text-white font-semibold text-xs rounded-xl shadow-md transition-all uppercase tracking-wider">
             {loading ? 'Ingresando...' : 'Ingresar al Panel'}
