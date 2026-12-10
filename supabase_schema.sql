@@ -94,3 +94,24 @@ VALUES
     ('product', 'Sérum Fortalecedor con Biotina y Péptidos', 'Estimula el folículo de la pestaña natural haciéndola crecer más gruesa y fuerte.', 65.00, 18.00, 15, 'Cuidado y Limpieza', NULL, 'https://images.unsplash.com/photo-1608248597359-52e185c88b77?auto=format&fit=crop&w=600&q=80', true),
     ('product', 'Cepillo Glitter en Tubo Protector Higiénico', 'Cepillo para peinar tus extensiones a diario, libre de polvo y suciedad en tu cartera.', 12.00, 18.00, 50, 'Accesorios', NULL, 'https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?auto=format&fit=crop&w=600&q=80', true),
     ('product', 'Antifaz de Seda Cóncavo 3D para Dormir', 'Diseño especial cóncavo que evita que tus extensiones se aplasten durante la noche.', 28.00, 18.00, 20, 'Accesorios', NULL, 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=600&q=80', true);
+
+-- =========================================================================
+-- v2.1: solo las cuentas de la lista 'admins' son administradoras.
+-- Cualquier otra cuenta (ej. clientas con Google) NO tiene acceso al panel.
+-- Para agregar una admin: insert into public.admins(email) values ('correo@gmail.com');
+-- =========================================================================
+create table if not exists public.admins (email text primary key);
+alter table public.admins enable row level security;
+
+create or replace function public.es_admin()
+returns boolean language sql security definer set search_path = public stable as $$
+  select exists (select 1 from admins where lower(email) = lower(coalesce(auth.jwt() ->> 'email','')));
+$$;
+grant execute on function public.es_admin() to anon, authenticated;
+
+drop policy if exists items_lectura_publica on public.items;
+drop policy if exists items_admin_escribe on public.items;
+drop policy if exists citas_admin on public.appointments;
+create policy items_lectura_publica on public.items for select to anon, authenticated using (is_active or public.es_admin());
+create policy items_admin_escribe on public.items for all to authenticated using (public.es_admin()) with check (public.es_admin());
+create policy citas_admin on public.appointments for all to authenticated using (public.es_admin()) with check (public.es_admin());
