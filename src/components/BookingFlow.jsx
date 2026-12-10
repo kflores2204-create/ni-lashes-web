@@ -1,17 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { X, Calendar, Clock, User, Phone, Mail, FileText, CheckCircle, ArrowRight, ArrowLeft, MessageCircle, AlertCircle } from 'lucide-react';
-import { fetchItems, fetchAvailability, createAppointment, formatCurrency, getWhatsAppUrl, BUSINESS_CONFIG } from '../services/api';
+import { fetchItems, fetchAvailability, createAppointment, formatCurrency, getWhatsAppUrl, BUSINESS_CONFIG, localDateStr } from '../services/api';
 
 export default function BookingFlow({ isOpen, onClose, preselectedService }) {
   const [step, setStep] = useState(1);
   const [services, setServices] = useState([]);
   const [selectedService, setSelectedService] = useState(preselectedService || null);
 
-  const getTomorrowDate = () => {
-    const d = new Date();
-    d.setDate(d.getDate() + 1);
-    return d.toISOString().split('T')[0];
-  };
+  const getTomorrowDate = () => localDateStr(1);
 
   const [selectedDate, setSelectedDate] = useState(getTomorrowDate());
   const [availability, setAvailability] = useState(null);
@@ -221,7 +217,7 @@ export default function BookingFlow({ isOpen, onClose, preselectedService }) {
                 </label>
                 <input
                   type="date"
-                  min={new Date().toISOString().split('T')[0]}
+                  min={localDateStr(0)}
                   value={selectedDate}
                   onChange={(e) => setSelectedDate(e.target.value)}
                   className="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-stone-900"

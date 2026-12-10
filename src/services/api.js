@@ -162,13 +162,18 @@ export async function fetchAppointments(date = null, status = null) {
 
 export async function createAppointment(appointmentData) {
   if (isSupabaseConfigured() && supabase) {
-    const payload = {
-      ...appointmentData,
-      status: 'pending'
-    };
-    const { data, error } = await supabase.from('appointments').insert([payload]).select().single();
+    // La reserva pasa por una funcion segura del servidor: valida datos y evita doble reserva
+    const { data, error } = await supabase.rpc('crear_cita', {
+      p_item_id: appointmentData.item_id,
+      p_nombre: appointmentData.client_name,
+      p_telefono: appointmentData.client_phone,
+      p_email: appointmentData.client_email || null,
+      p_fecha: appointmentData.appointment_date,
+      p_hora: appointmentData.appointment_time,
+      p_notas: appointmentData.notes || null
+    });
     if (error) throw new Error(error.message);
-    return data;
+    return { id: data, status: 'pending' };
   }
 
   const res = await fetch(`${API_BASE_URL}/appointments`, {
@@ -209,13 +214,9 @@ export async function fetchAvailability(targetDateStr) {
       return { date: targetDateStr, is_working_day: false, slots: [] };
     }
 
-    const { data: booked } = await supabase
-      .from('appointments')
-      .select('appointment_time')
-      .eq('appointment_date', targetDateStr)
-      .in('status', ['pending', 'confirmed']);
+    const { data: booked } = await supabase.rpc('horarios_ocupados', { p_fecha: targetDateStr });
 
-    const bookedTimes = new Set((booked || []).map(b => b.appointment_time));
+    const bookedTimes = new Set((booked || []).map(b => b.hora));
 
     const slots = STANDARD_SLOTS.map(time => ({
       time,
@@ -387,4 +388,49 @@ function getFallbackCatalog(type, category) {
   if (type) filtered = filtered.filter(i => i.type === type);
   if (category && category !== 'Todos') filtered = filtered.filter(i => i.category === category);
   return filtered.map(formatItemData);
+}
+
+// --- 5. SESION DE ADMINISTRADORA (Supabase Auth) ---
+export async function adminSignIn(email, password) {
+  if (!supabase) throw new Error('Supabase no esta configurado');
+  const { error } = await supabase.auth.signInWithPassword({ email, password });
+  if (error) throw new Error('Correo o contrasena incorrectos');
+  return true;
+}
+
+export async function adminSignOut() {
+  if (supabase) await supabase.auth.signOut();
+}
+
+export async function hasAdminSession() {
+  if (!supabase) return false;
+  const { data } = await supabase.auth.getSession();
+  return Boolean(data?.session);
+}
+
+// --- 6. RECORDATORIOS POR WHATSAPP (sin costo, envio con un clic) ---
+export function normalizePhone(raw) {
+  const digits = String(raw || '').replace(/[^0-9]/g, '');
+  return digits.length === 9 ? `51${digits}` : digits; // Peru: 9 digitos -> prefijo 51
+}
+
+export function reminderMessage(appt) {
+  const [y, m, d] = appt.appointment_date.split('-').map(Number);
+  const fecha = new Date(y, m - 1, d).toLocaleDateString('es-PE', { weekday: 'long', day: 'numeric', month: 'long' });
+  const servicio = appt.item?.name ? ` para *${appt.item.name}*` : '';
+  return `Hola ${appt.client_name.split(' ')[0]}, te recordamos tu cita en ${BUSINESS_CONFIG.brandName}${servicio} el *${fecha}* a las *${appt.appointment_time} hrs*. ` +
+    `Si necesitas cancelar o reprogramar, respondenos por este chat. Te esperamos.`;
+}
+
+export async function markReminderSent(id) {
+  if (!supabase) return;
+  const { error } = await supabase.from('appointments').update({ reminder_sent_at: new Date().toISOString() }).eq('id', id);
+  if (error) throw new Error(error.message);
+}
+
+export function localDateStr(offsetDays = 0) {
+  const d = new Date();
+  d.setDate(d.getDate() + offsetDays);
+  const p = n => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
 }

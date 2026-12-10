@@ -9,6 +9,7 @@ import {
 } from '../services/api';
 import { isSupabaseConfigured } from '../services/supabase';
 import ItemFormModal from './ItemFormModal';
+import Recordatorios from './Recordatorios';
 
 export default function AdminDashboard({ onLogout }) {
   const [activeTab, setActiveTab] = useState('appointments'); // 'appointments' | 'catalog'
@@ -73,7 +74,7 @@ export default function AdminDashboard({ onLogout }) {
   useEffect(() => {
     if (activeTab === 'appointments') {
       loadAppointments();
-    } else {
+    } else if (activeTab === 'catalog') {
       loadCatalog();
     }
   }, [activeTab, statusFilter, dateFilter, catalogFilter]);
@@ -184,7 +185,22 @@ export default function AdminDashboard({ onLogout }) {
             <ShoppingBag className="w-4 h-4" />
             <span>Catálogo (Servicios & Stock)</span>
           </button>
+
+          <button
+            onClick={() => setActiveTab('reminders')}
+            className={`flex items-center space-x-2 py-3 px-5 text-sm font-bold border-b-2 transition-all ${
+              activeTab === 'reminders'
+                ? 'border-rose-500 text-rose-600 bg-white rounded-t-2xl shadow-xs'
+                : 'border-transparent text-slate-500 hover:text-slate-800'
+            }`}
+          >
+            <MessageCircle className="w-4 h-4" />
+            <span>Recordatorios</span>
+          </button>
         </div>
+
+        {/* ===================== TAB: RECORDATORIOS ===================== */}
+        {activeTab === 'reminders' && <Recordatorios />}
 
         {/* ===================== TAB 1: CITAS ===================== */}
         {activeTab === 'appointments' && (

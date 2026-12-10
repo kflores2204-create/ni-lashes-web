@@ -6,6 +6,7 @@ import Catalog from './components/Catalog';
 import BookingFlow from './components/BookingFlow';
 import AdminDashboard from './components/AdminDashboard';
 import AdminLoginModal from './components/AdminLoginModal';
+import { hasAdminSession, adminSignOut } from './services/api';
 import WhatsAppWidget from './components/WhatsAppWidget';
 import Footer from './components/Footer';
 
@@ -17,9 +18,9 @@ export default function App() {
 
   // Detectar si se ingresa por la URL con #admin (acceso secreto)
   useEffect(() => {
-    const checkHash = () => {
+    const checkHash = async () => {
       if (window.location.hash === '#admin') {
-        const isAuth = sessionStorage.getItem('ni_lashes_admin_auth') === 'true';
+        const isAuth = await hasAdminSession();
         if (isAuth) {
           setCurrentView('admin');
         } else {
@@ -54,8 +55,8 @@ export default function App() {
   };
 
   // Apertura de login de admin (desde el footer o tecla secreta)
-  const handleOpenAdminLogin = () => {
-    const isAuth = sessionStorage.getItem('ni_lashes_admin_auth') === 'true';
+  const handleOpenAdminLogin = async () => {
+    const isAuth = await hasAdminSession();
     if (isAuth) {
       setCurrentView('admin');
       window.location.hash = '#admin';
@@ -72,7 +73,7 @@ export default function App() {
 
   // Cerrar sesión de admin
   const handleAdminLogout = () => {
-    sessionStorage.removeItem('ni_lashes_admin_auth');
+    adminSignOut();
     setCurrentView('client');
     window.history.pushState(null, '', window.location.pathname);
   };
