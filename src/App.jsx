@@ -19,8 +19,11 @@ export default function App() {
   // Detectar si se ingresa por la URL con #admin (acceso secreto)
   useEffect(() => {
     const checkHash = async () => {
-      if (window.location.hash === '#admin') {
+      // Google devuelve a /?admin=1 (el #admin se pierde al volver con la sesion en la URL)
+      const viaGoogle = new URLSearchParams(window.location.search).get('admin') === '1';
+      if (window.location.hash === '#admin' || viaGoogle) {
         const isAuth = await hasAdminSession();
+        if (viaGoogle) window.history.replaceState(null, '', window.location.pathname + '#admin');
         if (isAuth) {
           setCurrentView('admin');
         } else {
