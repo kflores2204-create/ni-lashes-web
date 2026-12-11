@@ -1,5 +1,5 @@
 import React from 'react';
-import { Sparkles, Clock, Phone, Heart, MessageCircle, Lock } from 'lucide-react';
+import { Sparkles, Clock, Phone, Heart, MessageCircle } from 'lucide-react';
 import { BUSINESS_CONFIG, getWhatsAppUrl } from '../services/api';
 
 export default function Footer({ onOpenBooking, onOpenAdminLogin }) {
@@ -98,6 +98,13 @@ export default function Footer({ onOpenBooking, onOpenAdminLogin }) {
         <div className="mt-12 pt-8 border-t border-stone-800/80 text-xs text-stone-400 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div>
             &copy; {new Date().getFullYear()} {BUSINESS_CONFIG.brandName}. Todos los derechos reservados.
+            {/* Acceso restringido del equipo: discreto, a la izquierda para no chocar con el boton de WhatsApp */}
+            <button
+              onClick={onOpenAdminLogin}
+              className="ml-3 text-xs text-stone-400 hover:text-stone-200 underline underline-offset-2 transition-colors"
+            >
+              Acceso del equipo
+            </button>
           </div>
 
           <div className="flex items-center space-x-4">
@@ -106,15 +113,6 @@ export default function Footer({ onOpenBooking, onOpenAdminLogin }) {
               <Heart className="w-3 h-3 text-rose-500 fill-rose-500" />
               <span>para el cuidado de tu mirada</span>
             </div>
-
-            {/* Enlace discreto a la gestión de administrador */}
-            <button
-              onClick={onOpenAdminLogin}
-              className="text-stone-600 hover:text-stone-400 transition-colors p-1"
-              title="Acceso administrativo"
-            >
-              <Lock className="w-3.5 h-3.5" />
-            </button>
           </div>
         </div>
 
