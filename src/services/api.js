@@ -10,7 +10,7 @@ export const BUSINESS_CONFIG = {
   igvDefault: 18,
   currency: "S/",
   locationNote: "Atención personalizada previa cita • Lima, Perú",
-  hours: "Lunes a Sábado: 09:00 AM - 07:00 PM"
+  hours: "Lunes a Sábado: 09:00 AM - 10:00 PM"
 };
 
 // Generador de enlace de WhatsApp
