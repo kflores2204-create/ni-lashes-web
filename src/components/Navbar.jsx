@@ -14,7 +14,7 @@ export default function Navbar({ onOpenBooking }) {
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200/80 shadow-xs">
       
       {/* Barra de anuncio superior estilo boutique */}
-      <div className="bg-stone-900 text-stone-200 text-[11px] py-2 px-4 text-center tracking-widest uppercase font-medium flex items-center justify-center space-x-2">
+      <div className="bg-stone-900 text-stone-200 text-xs py-2 px-4 text-center tracking-widest uppercase font-medium flex items-center justify-center space-x-2">
         <span className="w-1.5 h-1.5 rounded-full bg-rose-400 inline-block animate-pulse" />
         <span>Atención exclusiva previa reserva &bull; WhatsApp: {BUSINESS_CONFIG.displayPhone}</span>
       </div>
@@ -33,7 +33,7 @@ export default function Navbar({ onOpenBooking }) {
               <span className="text-xl sm:text-2xl font-serif font-extrabold tracking-wider text-stone-900 block leading-none">
                 NI LASHES
               </span>
-              <span className="text-[10px] tracking-[0.25em] uppercase text-rose-600 font-semibold block mt-0.5">
+              <span className="text-xs tracking-[0.25em] uppercase text-rose-600 font-semibold block mt-0.5">
                 STUDIO & BEAUTY
               </span>
             </div>
@@ -96,6 +96,8 @@ export default function Navbar({ onOpenBooking }) {
             </button>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-label={mobileMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
+              aria-expanded={mobileMenuOpen}
               className="p-2 text-stone-700"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}

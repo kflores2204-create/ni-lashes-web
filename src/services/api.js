@@ -205,7 +205,7 @@ export async function updateAppointmentStatus(id, newStatus) {
 }
 
 // --- 3. DISPONIBILIDAD EN TIEMPO REAL ---
-export async function fetchAvailability(targetDateStr) {
+export async function fetchAvailability(targetDateStr, durationMinutes = 90) {
   // A. Supabase en la nube
   if (isSupabaseConfigured() && supabase) {
     const d = new Date(targetDateStr + "T00:00:00");
@@ -216,13 +216,25 @@ export async function fetchAvailability(targetDateStr) {
 
     const { data: booked } = await supabase.rpc('horarios_ocupados', { p_fecha: targetDateStr });
 
-    const bookedTimes = new Set((booked || []).map(b => b.hora));
+    const toMin = (t) => { const [h, m] = String(t).split(':'); return parseInt(h, 10) * 60 + parseInt(m, 10); };
+    const booked_ = (booked || []).map(b => ({ ini: toMin(b.hora), fin: toMin(b.hora) + (b.minutos || 90) }));
+    const dur = durationMinutes || 90;
+    // Hoy: no ofrecer horas que ya pasaron (hora de Lima)
+    const nowLima = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Lima' }));
+    const esHoy = targetDateStr === localDateStr(0);
+    const ahora = nowLima.getHours() * 60 + nowLima.getMinutes();
 
-    const slots = STANDARD_SLOTS.map(time => ({
-      time,
-      available: !bookedTimes.has(time),
-      reason: bookedTimes.has(time) ? "Horario reservado" : null
-    }));
+    const slots = STANDARD_SLOTS.map(time => {
+      const ini = toMin(time);
+      const choca = booked_.some(b => ini < b.fin && b.ini < ini + dur);
+      const paso = esHoy && ini <= ahora;
+      const fuera = ini < 540 || ini + dur > 1320; // local abre 9:00 y cierra 22:00
+      return {
+        time,
+        available: !choca && !paso && !fuera,
+        reason: choca ? "Horario reservado" : paso ? "Horario pasado" : fuera ? "Fuera de horario" : null
+      };
+    });
 
     return {
       date: targetDateStr,

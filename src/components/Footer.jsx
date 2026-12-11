@@ -26,7 +26,7 @@ export default function Footer({ onOpenBooking, onOpenAdminLogin }) {
             <p className="text-xs text-stone-400 leading-relaxed font-light">
               Centro especializado en la estética y diseño de la mirada. Extensiones de pestañas pelo a pelo, fibras tecnológicas, lifting y diseño personalizado de cejas.
             </p>
-            <div className="text-[11px] text-stone-500 font-medium">
+            <div className="text-xs text-stone-400 font-medium">
               "Que la belleza no sobrepase a la salud"
             </div>
           </div>
@@ -63,7 +63,7 @@ export default function Footer({ onOpenBooking, onOpenAdminLogin }) {
                   <span>09:00 AM - 07:00 PM</span>
                 </div>
               </div>
-              <div className="flex items-center space-x-2 text-[11px] text-stone-500">
+              <div className="flex items-center space-x-2 text-xs text-stone-400">
                 <span className="w-1.5 h-1.5 rounded-full bg-red-400 inline-block flex-shrink-0" />
                 <span>Domingos: Cerrado</span>
               </div>
@@ -78,14 +78,14 @@ export default function Footer({ onOpenBooking, onOpenAdminLogin }) {
                 <Phone className="w-4 h-4 text-rose-300 flex-shrink-0" />
                 <span className="font-mono font-bold text-stone-200">{BUSINESS_CONFIG.displayPhone}</span>
               </div>
-              <p className="text-[11px] text-stone-400">
+              <p className="text-xs text-stone-400">
                 {BUSINESS_CONFIG.locationNote}
               </p>
             </div>
 
             <button
               onClick={handleWhatsAppContact}
-              className="mt-3 w-full py-2.5 px-4 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold flex items-center justify-center space-x-2 transition-colors shadow-sm"
+              className="mt-3 w-full py-2.5 px-4 bg-emerald-700 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold flex items-center justify-center space-x-2 transition-colors shadow-sm"
             >
               <MessageCircle className="w-4 h-4" />
               <span>Escríbenos por WhatsApp</span>
@@ -95,13 +95,13 @@ export default function Footer({ onOpenBooking, onOpenAdminLogin }) {
         </div>
 
         {/* Fila Inferior con Acceso Discreto */}
-        <div className="mt-12 pt-8 border-t border-stone-800/80 text-xs text-stone-500 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="mt-12 pt-8 border-t border-stone-800/80 text-xs text-stone-400 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div>
             &copy; {new Date().getFullYear()} {BUSINESS_CONFIG.brandName}. Todos los derechos reservados.
           </div>
 
           <div className="flex items-center space-x-4">
-            <div className="flex items-center space-x-1 text-stone-400 text-[11px]">
+            <div className="flex items-center space-x-1 text-stone-400 text-xs">
               <span>Hecho con</span>
               <Heart className="w-3 h-3 text-rose-500 fill-rose-500" />
               <span>para el cuidado de tu mirada</span>

@@ -1,11 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import AboutBrand from './components/AboutBrand';
 import Catalog from './components/Catalog';
-import BookingFlow from './components/BookingFlow';
-import AdminDashboard from './components/AdminDashboard';
-import AdminLoginModal from './components/AdminLoginModal';
+const BookingFlow = lazy(() => import('./components/BookingFlow'));
+const AdminDashboard = lazy(() => import('./components/AdminDashboard'));
+const AdminLoginModal = lazy(() => import('./components/AdminLoginModal'));
 import { hasAdminSession, adminSignOut } from './services/api';
 import WhatsAppWidget from './components/WhatsAppWidget';
 import Footer from './components/Footer';
@@ -108,20 +108,25 @@ export default function App() {
       {/* VISTA PRIVADA DE ADMINISTRADOR */}
       {currentView === 'admin' && (
         <main>
+          <Suspense fallback={<div className="p-10 text-center text-sm text-stone-600">Cargando panel…</div>}>
           <AdminDashboard
             onLogout={handleAdminLogout}
           />
+          </Suspense>
         </main>
       )}
 
       {/* Modal Flujo de Reserva */}
+      <Suspense fallback={null}>
       <BookingFlow
         isOpen={bookingModalOpen}
         onClose={() => setBookingModalOpen(false)}
         preselectedService={selectedServiceForBooking}
       />
+      </Suspense>
 
       {/* Modal de Acceso Seguro de Administrador */}
+      <Suspense fallback={null}>
       <AdminLoginModal
         isOpen={adminLoginModalOpen}
         onClose={() => {
@@ -132,6 +137,7 @@ export default function App() {
         }}
         onLoginSuccess={handleAdminLoginSuccess}
       />
+      </Suspense>
 
       {/* Botón Flotante Persistente de WhatsApp (+51 997 448 945) */}
       <WhatsAppWidget />

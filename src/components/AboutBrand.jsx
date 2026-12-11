@@ -32,7 +32,7 @@ export default function AboutBrand() {
         
         {/* Encabezado */}
         <div className="text-center max-w-2xl mx-auto space-y-3">
-          <span className="text-[10px] tracking-[0.25em] uppercase font-bold text-rose-700 bg-rose-100/70 px-3 py-1 rounded-full border border-rose-200">
+          <span className="text-xs tracking-[0.25em] uppercase font-bold text-rose-700 bg-rose-100/70 px-3 py-1 rounded-full border border-rose-200">
             Nuestra Esencia
           </span>
           <h2 className="text-3xl sm:text-4xl font-serif font-extrabold text-stone-900 tracking-tight">
@@ -66,7 +66,7 @@ export default function AboutBrand() {
         <div className="mt-16 bg-stone-900 rounded-3xl p-8 sm:p-12 text-white relative overflow-hidden shadow-xl">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-8 space-y-3">
-              <span className="text-rose-300 text-[10px] font-bold uppercase tracking-widest">
+              <span className="text-rose-300 text-xs font-bold uppercase tracking-widest">
                 Garantía NI Lashes Studio
               </span>
               <h3 className="text-2xl sm:text-3xl font-serif font-bold">
@@ -79,7 +79,7 @@ export default function AboutBrand() {
             <div className="lg:col-span-4 flex justify-start lg:justify-end">
               <div className="bg-stone-800/80 backdrop-blur-xs rounded-2xl p-5 border border-stone-700 text-center w-full max-w-xs space-y-2">
                 <div className="text-xs font-bold text-rose-300 uppercase tracking-wider">Citas Exclusivas</div>
-                <p className="text-[11px] text-stone-300">
+                <p className="text-xs text-stone-300">
                   Espacios de atención dedicados para cada clienta con el tiempo necesario para un acabado impecable.
                 </p>
               </div>

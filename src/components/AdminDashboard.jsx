@@ -118,7 +118,7 @@ export default function AdminDashboard({ onLogout }) {
         {/* Cabecera del Panel */}
         <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <div className="inline-block px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-700 bg-amber-50 rounded-full border border-amber-200 mb-2">
+            <div className="inline-block px-3 py-1 text-xs font-bold uppercase tracking-wider text-amber-700 bg-amber-50 rounded-full border border-amber-200 mb-2">
               Panel Administrativo Privado
             </div>
             <h1 className="text-2xl sm:text-3xl font-serif font-extrabold text-slate-900">
@@ -145,11 +145,11 @@ export default function AdminDashboard({ onLogout }) {
 
             <div className="bg-amber-50 border border-amber-200 px-4 py-2 rounded-2xl text-center">
               <span className="text-lg font-bold text-amber-700 block">{pendingCount}</span>
-              <span className="text-[10px] uppercase font-bold text-amber-600">Por Confirmar</span>
+              <span className="text-xs uppercase font-bold text-amber-600">Por Confirmar</span>
             </div>
             <div className="bg-emerald-50 border border-emerald-200 px-4 py-2 rounded-2xl text-center">
               <span className="text-lg font-bold text-emerald-700 block">{confirmedCount}</span>
-              <span className="text-[10px] uppercase font-bold text-emerald-600">Confirmadas</span>
+              <span className="text-xs uppercase font-bold text-emerald-600">Confirmadas</span>
             </div>
             <button
               onClick={onLogout}
@@ -273,10 +273,10 @@ export default function AdminDashboard({ onLogout }) {
                       {/* Cabecera de la Cita */}
                       <div className="flex justify-between items-start">
                         <div>
-                          <span className="text-[10px] font-mono text-slate-400 block">ID #{app.id}</span>
+                          <span className="text-xs font-mono text-slate-400 block">ID #{app.id}</span>
                           <h4 className="font-bold text-slate-900 text-base">{app.client_name}</h4>
                         </div>
-                        <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase ${
+                        <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold uppercase ${
                           app.status === 'confirmed'
                             ? 'bg-emerald-100 text-emerald-800'
                             : app.status === 'pending'
@@ -299,12 +299,12 @@ export default function AdminDashboard({ onLogout }) {
                           {app.item?.name || 'Servicio de Pestañas'}
                         </div>
                         {app.item && (
-                          <div className="text-slate-500 text-[11px]">
+                          <div className="text-slate-500 text-xs">
                             Total: <strong>{formatCurrency(app.item.total_price)}</strong> (inc. IGV)
                           </div>
                         )}
                         {app.notes && (
-                          <div className="text-[11px] text-slate-500 italic pt-1 border-t border-slate-200">
+                          <div className="text-xs text-slate-500 italic pt-1 border-t border-slate-200">
                             Nota: "{app.notes}"
                           </div>
                         )}
@@ -327,7 +327,7 @@ export default function AdminDashboard({ onLogout }) {
                         <span>Abrir Chat de WhatsApp</span>
                       </button>
 
-                      <div className="grid grid-cols-3 gap-1.5 text-[11px]">
+                      <div className="grid grid-cols-3 gap-1.5 text-xs">
                         {app.status !== 'confirmed' && (
                           <button
                             onClick={() => handleStatusChange(app.id, 'confirmed')}
@@ -435,12 +435,12 @@ export default function AdminDashboard({ onLogout }) {
                               />
                               <div>
                                 <span className="font-bold text-slate-900 block text-xs">{item.name}</span>
-                                <span className="text-[10px] text-slate-400 line-clamp-1 max-w-xs">{item.description}</span>
+                                <span className="text-xs text-slate-400 line-clamp-1 max-w-xs">{item.description}</span>
                               </div>
                             </div>
                           </td>
                           <td className="py-3.5 px-4">
-                            <span className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase mr-1.5 ${
+                            <span className={`px-2 py-0.5 rounded text-xs font-bold uppercase mr-1.5 ${
                               item.type === 'service' ? 'bg-rose-100 text-rose-800' : 'bg-slate-100 text-slate-800'
                             }`}>
                               {item.type}
@@ -460,7 +460,7 @@ export default function AdminDashboard({ onLogout }) {
                             {item.type === 'service' ? (
                               <span className="text-slate-600">{item.duration_minutes || 90} min</span>
                             ) : (
-                              <span className={`px-2 py-0.5 rounded-full font-bold text-[10px] ${
+                              <span className={`px-2 py-0.5 rounded-full font-bold text-xs ${
                                 item.stock > 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'
                               }`}>
                                 {item.stock} unid.
@@ -538,7 +538,7 @@ export default function AdminDashboard({ onLogout }) {
                     placeholder="https://xxxxxxxx.supabase.co"
                     value={supabaseUrlInput}
                     onChange={(e) => setSupabaseUrlInput(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-stone-300 font-mono text-[11px] focus:outline-none focus:ring-2 focus:ring-stone-900"
+                    className="w-full px-3 py-2 rounded-xl border border-stone-300 font-mono text-xs focus:outline-none focus:ring-2 focus:ring-stone-900"
                   />
                 </div>
 
@@ -550,7 +550,7 @@ export default function AdminDashboard({ onLogout }) {
                     placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6..."
                     value={supabaseKeyInput}
                     onChange={(e) => setSupabaseKeyInput(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-stone-300 font-mono text-[11px] focus:outline-none focus:ring-2 focus:ring-stone-900"
+                    className="w-full px-3 py-2 rounded-xl border border-stone-300 font-mono text-xs focus:outline-none focus:ring-2 focus:ring-stone-900"
                   />
                 </div>
 
