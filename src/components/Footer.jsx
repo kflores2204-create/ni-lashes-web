@@ -60,7 +60,7 @@ export default function Footer({ onOpenBooking, onOpenAdminLogin }) {
                 <Clock className="w-4 h-4 text-rose-300 flex-shrink-0 mt-0.5" />
                 <div>
                   <span className="block font-medium text-stone-200">Lunes a Sábado:</span>
-                  <span>09:00 AM - 07:00 PM</span>
+                  <span>09:00 AM - 10:00 PM</span>
                 </div>
               </div>
               <div className="flex items-center space-x-2 text-xs text-stone-400">
