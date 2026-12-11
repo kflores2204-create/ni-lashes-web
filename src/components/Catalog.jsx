@@ -45,7 +45,7 @@ export default function Catalog({ onSelectServiceForBooking }) {
         
         {/* Cabecera */}
         <div className="text-center max-w-2xl mx-auto space-y-3">
-          <span className="text-[10px] tracking-[0.25em] uppercase font-bold text-stone-500 bg-stone-100 px-3.5 py-1 rounded-full border border-stone-200">
+          <span className="text-xs tracking-[0.25em] uppercase font-bold text-stone-600 bg-stone-100 px-3.5 py-1 rounded-full border border-stone-200">
             Menú de Servicios & Tienda
           </span>
           <h2 className="text-3xl sm:text-4xl font-serif font-extrabold text-stone-900 tracking-tight">
@@ -111,7 +111,7 @@ export default function Catalog({ onSelectServiceForBooking }) {
 
         {/* Carga o Error */}
         {loading && (
-          <div className="py-20 text-center text-stone-400 space-y-3">
+          <div className="py-20 text-center text-stone-600 space-y-3">
             <div className="w-9 h-9 border-2 border-stone-200 border-t-stone-800 rounded-full animate-spin mx-auto" />
             <p className="text-xs uppercase tracking-wider">Cargando catálogo...</p>
           </div>
@@ -149,33 +149,37 @@ export default function Catalog({ onSelectServiceForBooking }) {
                       <img
                         src={item.image_url || 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=600&q=80'}
                         alt={item.name}
+                        loading="lazy"
+                        decoding="async"
+                        width="600"
+                        height="412"
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />
                       
                       <div className="absolute top-3 left-3 flex flex-col gap-1.5">
-                        <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider shadow-xs ${
+                        <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider shadow-xs ${
                           isService
                             ? 'bg-stone-900 text-white'
                             : 'bg-rose-600 text-white'
                         }`}>
                           {isService ? 'Servicio' : 'Producto'}
                         </span>
-                        <span className="bg-white/90 backdrop-blur-xs px-2.5 py-0.5 rounded-full text-[10px] font-semibold text-stone-700 shadow-xs">
+                        <span className="bg-white/90 backdrop-blur-xs px-2.5 py-0.5 rounded-full text-xs font-semibold text-stone-700 shadow-xs">
                           {item.category}
                         </span>
                       </div>
 
                       <div className="absolute top-3 right-3">
                         {isService ? (
-                          <div className="bg-white/95 backdrop-blur-xs px-2.5 py-1 rounded-full text-[10px] font-medium text-stone-700 flex items-center space-x-1 shadow-xs">
+                          <div className="bg-white/95 backdrop-blur-xs px-2.5 py-1 rounded-full text-xs font-medium text-stone-700 flex items-center space-x-1 shadow-xs">
                             <Clock className="w-3 h-3 text-stone-500" />
                             <span>{item.duration_minutes || 90} min</span>
                           </div>
                         ) : (
-                          <div className={`px-2.5 py-0.5 rounded-full text-[10px] font-semibold shadow-xs flex items-center space-x-1 ${
+                          <div className={`px-2.5 py-0.5 rounded-full text-xs font-semibold shadow-xs flex items-center space-x-1 ${
                             isOutOfStock
                               ? 'bg-red-500 text-white'
-                              : 'bg-emerald-600 text-white'
+                              : 'bg-emerald-700 text-white'
                           }`}>
                             <PackageCheck className="w-3 h-3" />
                             <span>{isOutOfStock ? 'Agotado' : `${item.stock} en stock`}</span>
@@ -198,11 +202,11 @@ export default function Catalog({ onSelectServiceForBooking }) {
                   <div className="p-6 pt-0 space-y-4">
                     {/* Desglose de Precio */}
                     <div className="bg-stone-50 p-3.5 rounded-2xl border border-stone-200/70 space-y-1">
-                      <div className="flex justify-between items-center text-[11px] text-stone-500">
+                      <div className="flex justify-between items-center text-xs text-stone-500">
                         <span>Precio base:</span>
                         <span>{formatCurrency(item.price)}</span>
                       </div>
-                      <div className="flex justify-between items-center text-[11px] text-stone-400">
+                      <div className="flex justify-between items-center text-xs text-stone-600">
                         <span>IGV ({item.igv_percent}%):</span>
                         <span>+{formatCurrency(item.igv_amount)}</span>
                       </div>
