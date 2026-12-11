@@ -422,7 +422,7 @@ export async function adminSignInGoogle() {
   if (!supabase) throw new Error('Supabase no esta configurado');
   const { error } = await supabase.auth.signInWithOAuth({
     provider: 'google',
-    options: { redirectTo: `${window.location.origin}/#admin` }
+    options: { redirectTo: `${window.location.origin}/?admin=1` }
   });
   if (error) throw new Error(error.message);
 }
