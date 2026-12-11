@@ -115,3 +115,5 @@ drop policy if exists citas_admin on public.appointments;
 create policy items_lectura_publica on public.items for select to anon, authenticated using (is_active or public.es_admin());
 create policy items_admin_escribe on public.items for all to authenticated using (public.es_admin()) with check (public.es_admin());
 create policy citas_admin on public.appointments for all to authenticated using (public.es_admin()) with check (public.es_admin());
+
+-- NOTA: las migraciones vigentes estan en supabase/migrations/ (0003 reemplaza horarios_ocupados y crear_cita de arriba).

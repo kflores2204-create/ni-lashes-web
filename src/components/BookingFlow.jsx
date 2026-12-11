@@ -17,6 +17,7 @@ export default function BookingFlow({ isOpen, onClose, preselectedService }) {
   const [loadingSlots, setLoadingSlots] = useState(false);
   const [selectedTime, setSelectedTime] = useState(null);
 
+  const [honeypot, setHoneypot] = useState('');
   const [formData, setFormData] = useState({
     client_name: '',
     client_phone: '',
@@ -48,12 +49,12 @@ export default function BookingFlow({ isOpen, onClose, preselectedService }) {
     if (selectedDate && isOpen) {
       setLoadingSlots(true);
       setSelectedTime(null);
-      fetchAvailability(selectedDate)
+      fetchAvailability(selectedDate, selectedService?.duration_minutes)
         .then(data => setAvailability(data))
         .catch(err => console.error("Error al cargar disponibilidad:", err))
         .finally(() => setLoadingSlots(false));
     }
-  }, [selectedDate, isOpen]);
+  }, [selectedDate, isOpen, selectedService?.id]);
 
   if (!isOpen) return null;
 
@@ -77,6 +78,7 @@ export default function BookingFlow({ isOpen, onClose, preselectedService }) {
 
   const handleSubmitBooking = async (e) => {
     e.preventDefault();
+    if (honeypot) { setBookingResult({ id: 0, status: 'pending' }); setStep(4); return; } // bot: falso exito, no se guarda
     if (!formData.client_name || !formData.client_phone) {
       setErrorMsg("Nombre y WhatsApp de contacto son obligatorios");
       return;
@@ -267,6 +269,7 @@ export default function BookingFlow({ isOpen, onClose, preselectedService }) {
           {/* PASO 3 */}
           {step === 3 && (
             <form onSubmit={handleSubmitBooking} className="space-y-4">
+              <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} className="absolute -left-[9999px] w-px h-px opacity-0" />
               <div className="p-3 bg-stone-50 rounded-xl border border-stone-200 text-xs space-y-1">
                 <div className="font-bold text-stone-900">{selectedService?.name}</div>
                 <div className="text-stone-600 flex items-center space-x-3">
