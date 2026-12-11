@@ -1,8 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import useModalA11y from '../hooks/useModalA11y';
 import { X, Calendar, Clock, User, Phone, Mail, FileText, CheckCircle, ArrowRight, ArrowLeft, MessageCircle, AlertCircle } from 'lucide-react';
 import { fetchItems, fetchAvailability, createAppointment, formatCurrency, getWhatsAppUrl, BUSINESS_CONFIG, localDateStr } from '../services/api';
 
 export default function BookingFlow({ isOpen, onClose, preselectedService }) {
+  const dialogRef = useRef(null);
+  useModalA11y(isOpen, onClose, dialogRef);
   const [step, setStep] = useState(1);
   const [services, setServices] = useState([]);
   const [selectedService, setSelectedService] = useState(preselectedService || null);
@@ -97,7 +100,7 @@ export default function BookingFlow({ isOpen, onClose, preselectedService }) {
       setBookingResult(result);
       setStep(4);
     } catch (err) {
-      setErrorMsg(err.message);
+      setErrorMsg(/fetch|network/i.test(err.message) ? 'No pudimos conectarnos. Revisa tu internet e inténtalo de nuevo.' : err.message);
     } finally {
       setSubmitting(false);
     }
@@ -117,18 +120,19 @@ export default function BookingFlow({ isOpen, onClose, preselectedService }) {
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-stone-950/70 backdrop-blur-xs flex items-center justify-center p-4">
-      <div className="bg-white w-full max-w-lg rounded-3xl shadow-2xl border border-stone-200 overflow-hidden transform transition-all animate-in fade-in zoom-in-95 duration-200">
+      <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="booking-title" tabIndex={-1} className="bg-white w-full max-w-lg rounded-3xl shadow-2xl border border-stone-200 overflow-hidden transform transition-all animate-in fade-in zoom-in-95 duration-200">
         
         {/* Cabecera */}
         <div className="bg-stone-900 px-6 py-5 text-white flex justify-between items-center">
           <div>
-            <span className="text-[10px] tracking-widest uppercase text-rose-400 font-bold block">
+            <span className="text-xs tracking-widest uppercase text-rose-400 font-bold block">
               {BUSINESS_CONFIG.brandName}
             </span>
-            <h3 className="font-serif font-bold text-lg">Agendar Cita en Línea</h3>
+            <h3 id="booking-title" className="font-serif font-bold text-lg">Agendar Cita en Línea</h3>
           </div>
           <button
             onClick={onClose}
+            aria-label="Cerrar"
             className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors"
           >
             <X className="w-4 h-4 text-white" />
@@ -138,13 +142,13 @@ export default function BookingFlow({ isOpen, onClose, preselectedService }) {
         {/* Pasos */}
         {step < 4 && (
           <div className="grid grid-cols-3 bg-stone-100 text-center text-xs font-semibold">
-            <div className={`py-2 border-b-2 ${step >= 1 ? 'border-stone-900 text-stone-900 bg-white' : 'border-transparent text-stone-400'}`}>
+            <div className={`py-2 border-b-2 ${step >= 1 ? 'border-stone-900 text-stone-900 bg-white' : 'border-transparent text-stone-600'}`}>
               1. Servicio
             </div>
-            <div className={`py-2 border-b-2 ${step >= 2 ? 'border-stone-900 text-stone-900 bg-white' : 'border-transparent text-stone-400'}`}>
+            <div className={`py-2 border-b-2 ${step >= 2 ? 'border-stone-900 text-stone-900 bg-white' : 'border-transparent text-stone-600'}`}>
               2. Fecha & Turno
             </div>
-            <div className={`py-2 border-b-2 ${step >= 3 ? 'border-stone-900 text-stone-900 bg-white' : 'border-transparent text-stone-400'}`}>
+            <div className={`py-2 border-b-2 ${step >= 3 ? 'border-stone-900 text-stone-900 bg-white' : 'border-transparent text-stone-600'}`}>
               3. Datos
             </div>
           </div>
@@ -176,11 +180,11 @@ export default function BookingFlow({ isOpen, onClose, preselectedService }) {
                   >
                     <div className="space-y-1">
                       <div className="font-bold text-stone-900 text-xs sm:text-sm font-serif">{svc.name}</div>
-                      <div className="text-[11px] text-stone-500 flex items-center space-x-2">
+                      <div className="text-xs text-stone-500 flex items-center space-x-2">
                         <span>{svc.category}</span>
                         <span>&bull;</span>
                         <span className="flex items-center space-x-1">
-                          <Clock className="w-3 h-3 text-stone-400" />
+                          <Clock className="w-3 h-3 text-stone-600" />
                           <span>{svc.duration_minutes || 90} min</span>
                         </span>
                       </div>
@@ -189,7 +193,7 @@ export default function BookingFlow({ isOpen, onClose, preselectedService }) {
                       <div className="font-bold text-stone-900 text-sm font-serif">
                         {formatCurrency(svc.total_price)}
                       </div>
-                      <div className="text-[10px] text-stone-400">inc. IGV</div>
+                      <div className="text-xs text-stone-600">inc. IGV</div>
                     </div>
                   </div>
                 ))}
@@ -202,7 +206,7 @@ export default function BookingFlow({ isOpen, onClose, preselectedService }) {
             <div className="space-y-5">
               <div className="p-3 bg-stone-50 rounded-xl border border-stone-200 flex justify-between items-center text-xs">
                 <div>
-                  <span className="text-stone-400 block text-[10px] uppercase font-bold">Tratamiento:</span>
+                  <span className="text-stone-600 block text-xs uppercase font-bold">Tratamiento:</span>
                   <span className="font-bold text-stone-800">{selectedService?.name}</span>
                 </div>
                 <div className="text-right">
@@ -231,7 +235,7 @@ export default function BookingFlow({ isOpen, onClose, preselectedService }) {
                 </label>
 
                 {loadingSlots ? (
-                  <div className="py-6 text-center text-xs text-stone-400">Consultando disponibilidad...</div>
+                  <div className="py-6 text-center text-xs text-stone-600">Consultando disponibilidad...</div>
                 ) : availability && !availability.is_working_day ? (
                   <div className="p-4 bg-amber-50 border border-amber-200 rounded-xl text-center text-amber-800 text-xs font-medium">
                     Atención de Lunes a Sábado. Domingos cerrado.
@@ -248,7 +252,7 @@ export default function BookingFlow({ isOpen, onClose, preselectedService }) {
                             ? 'bg-stone-900 text-white border-stone-900 shadow-md ring-2 ring-stone-300'
                             : slot.available
                             ? 'bg-white text-stone-800 border-stone-200 hover:border-stone-500 hover:bg-stone-50'
-                            : 'bg-stone-100 text-stone-400 border-stone-200 cursor-not-allowed opacity-50'
+                            : 'bg-stone-100 text-stone-600 border-stone-200 cursor-not-allowed opacity-50'
                         }`}
                       >
                         {slot.time}
@@ -274,7 +278,7 @@ export default function BookingFlow({ isOpen, onClose, preselectedService }) {
 
               <div>
                 <label className="block text-xs font-semibold text-stone-700 mb-1 flex items-center space-x-1">
-                  <User className="w-3.5 h-3.5 text-stone-400" />
+                  <User className="w-3.5 h-3.5 text-stone-600" />
                   <span>Nombre completo *</span>
                 </label>
                 <input
@@ -289,7 +293,7 @@ export default function BookingFlow({ isOpen, onClose, preselectedService }) {
 
               <div>
                 <label className="block text-xs font-semibold text-stone-700 mb-1 flex items-center space-x-1">
-                  <Phone className="w-3.5 h-3.5 text-stone-400" />
+                  <Phone className="w-3.5 h-3.5 text-stone-600" />
                   <span>WhatsApp de contacto *</span>
                 </label>
                 <input
@@ -304,7 +308,7 @@ export default function BookingFlow({ isOpen, onClose, preselectedService }) {
 
               <div>
                 <label className="block text-xs font-semibold text-stone-700 mb-1 flex items-center space-x-1">
-                  <Mail className="w-3.5 h-3.5 text-stone-400" />
+                  <Mail className="w-3.5 h-3.5 text-stone-600" />
                   <span>Correo electrónico (Opcional)</span>
                 </label>
                 <input
@@ -318,7 +322,7 @@ export default function BookingFlow({ isOpen, onClose, preselectedService }) {
 
               <div>
                 <label className="block text-xs font-semibold text-stone-700 mb-1 flex items-center space-x-1">
-                  <FileText className="w-3.5 h-3.5 text-stone-400" />
+                  <FileText className="w-3.5 h-3.5 text-stone-600" />
                   <span>Notas especiales (ej. ¿Traes pestañas de otro centro?)</span>
                 </label>
                 <textarea

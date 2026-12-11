@@ -1,8 +1,11 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
+import useModalA11y from '../hooks/useModalA11y';
 import { Lock, KeyRound, Mail, X, AlertCircle } from 'lucide-react';
 import { BUSINESS_CONFIG, adminSignIn, adminSignInGoogle } from '../services/api';
 
 export default function AdminLoginModal({ isOpen, onClose, onLoginSuccess }) {
+  const dialogRef = useRef(null);
+  useModalA11y(isOpen, onClose, dialogRef);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -28,7 +31,7 @@ export default function AdminLoginModal({ isOpen, onClose, onLoginSuccess }) {
 
   return (
     <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
-      <div className="bg-white w-full max-w-sm rounded-3xl shadow-2xl border border-stone-200 overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+      <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="login-title" tabIndex={-1} className="bg-white w-full max-w-sm rounded-3xl shadow-2xl border border-stone-200 overflow-hidden animate-in fade-in zoom-in-95 duration-200">
         
         {/* Header */}
         <div className="bg-stone-900 px-6 py-5 text-white flex justify-between items-center">
@@ -37,12 +40,13 @@ export default function AdminLoginModal({ isOpen, onClose, onLoginSuccess }) {
               <Lock className="w-4 h-4 text-rose-300" />
             </div>
             <div>
-              <h3 className="font-serif font-bold text-sm tracking-wide">Acceso Administrativo</h3>
-              <p className="text-[10px] text-stone-400">{BUSINESS_CONFIG.brandName}</p>
+              <h3 id="login-title" className="font-serif font-bold text-sm tracking-wide">Acceso Administrativo</h3>
+              <p className="text-xs text-stone-400">{BUSINESS_CONFIG.brandName}</p>
             </div>
           </div>
           <button
             onClick={onClose}
+            aria-label="Cerrar"
             className="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-stone-300 hover:text-white"
           >
             <X className="w-4 h-4" />
@@ -76,7 +80,7 @@ export default function AdminLoginModal({ isOpen, onClose, onLoginSuccess }) {
             className="w-full py-2.5 bg-white hover:bg-stone-50 border border-stone-300 text-stone-800 font-semibold text-xs rounded-xl transition-all">
             Continuar con Google
           </button>
-          <div className="text-center text-[10px] text-stone-400">o con correo y contraseña</div>
+          <div className="text-center text-xs text-stone-400">o con correo y contraseña</div>
           <button type="submit" disabled={loading}
             className="w-full py-2.5 bg-stone-900 hover:bg-stone-800 disabled:opacity-50 text-white font-semibold text-xs rounded-xl shadow-md transition-all uppercase tracking-wider">
             {loading ? 'Ingresando...' : 'Ingresar al Panel'}

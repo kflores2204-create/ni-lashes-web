@@ -16,7 +16,7 @@ export default function Hero({ onOpenBooking, onScrollToCatalog }) {
           {/* Columna de Texto Editorial */}
           <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
             
-            <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-stone-100 border border-stone-200 text-stone-700 text-[11px] font-bold uppercase tracking-widest">
+            <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-stone-100 border border-stone-200 text-stone-700 text-xs font-bold uppercase tracking-widest">
               <Sparkles className="w-3.5 h-3.5 text-rose-500" />
               <span>Centro de Estética & Diseño de la Mirada</span>
             </div>
@@ -52,15 +52,15 @@ export default function Hero({ onOpenBooking, onScrollToCatalog }) {
             <div className="pt-8 grid grid-cols-3 gap-4 border-t border-stone-200 text-left">
               <div>
                 <span className="text-rose-600 font-serif font-extrabold text-lg block leading-none">Pelo a Pelo</span>
-                <span className="text-[11px] text-stone-500 mt-1 block">Aislamiento milimétrico</span>
+                <span className="text-xs text-stone-500 mt-1 block">Aislamiento milimétrico</span>
               </div>
               <div>
                 <span className="text-stone-900 font-serif font-extrabold text-lg block leading-none">100% Seguro</span>
-                <span className="text-[11px] text-stone-500 mt-1 block">Fibras ultra ligeras</span>
+                <span className="text-xs text-stone-500 mt-1 block">Fibras ultra ligeras</span>
               </div>
               <div>
                 <span className="text-stone-900 font-serif font-extrabold text-lg block leading-none">4-6 Semanas</span>
-                <span className="text-[11px] text-stone-500 mt-1 block">Retención garantizada</span>
+                <span className="text-xs text-stone-500 mt-1 block">Retención garantizada</span>
               </div>
             </div>
 
@@ -74,16 +74,19 @@ export default function Hero({ onOpenBooking, onScrollToCatalog }) {
                 <img
                   src="https://images.unsplash.com/photo-1583001931096-959e9a1a6223?auto=format&fit=crop&w=800&q=80"
                   alt="Diseño de Pestañas NI Lashes Studio"
+                  fetchPriority="high"
+                  width="800"
+                  height="1000"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-stone-950/70 via-transparent to-transparent flex flex-col justify-end p-6 text-white">
-                  <span className="text-[10px] uppercase tracking-widest text-rose-300 font-bold">
+                  <span className="text-xs uppercase tracking-widest text-rose-300 font-bold">
                     Estudio Profesional
                   </span>
-                  <h3 className="text-lg font-serif font-bold">
+                  <p className="text-lg font-serif font-bold">
                     Extensiones & Laminado
-                  </h3>
-                  <p className="text-[11px] text-stone-300 mt-0.5">
+                  </p>
+                  <p className="text-xs text-stone-300 mt-0.5">
                     Acabado impecable y natural con productos hipoalergénicos.
                   </p>
                 </div>
@@ -96,7 +99,7 @@ export default function Hero({ onOpenBooking, onScrollToCatalog }) {
                 </div>
                 <div>
                   <h4 className="text-xs font-bold text-stone-900 font-serif">Salud & Estética</h4>
-                  <p className="text-[10px] text-stone-500">Cuidado no invasivo de la pestaña natural.</p>
+                  <p className="text-xs text-stone-500">Cuidado no invasivo de la pestaña natural.</p>
                 </div>
               </div>
 
