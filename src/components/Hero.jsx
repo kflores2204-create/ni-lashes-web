@@ -98,7 +98,7 @@ export default function Hero({ onOpenBooking, onScrollToCatalog }) {
                   <ShieldCheck className="w-5 h-5" />
                 </div>
                 <div>
-                  <h4 className="text-xs font-bold text-stone-900 font-serif">Salud & Estética</h4>
+                  <p className="text-xs font-bold text-stone-900 font-serif">Salud & Estética</p>
                   <p className="text-xs text-stone-500">Cuidado no invasivo de la pestaña natural.</p>
                 </div>
               </div>
