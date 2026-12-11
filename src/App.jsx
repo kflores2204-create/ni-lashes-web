@@ -7,6 +7,7 @@ const BookingFlow = lazy(() => import('./components/BookingFlow'));
 const AdminDashboard = lazy(() => import('./components/AdminDashboard'));
 const AdminLoginModal = lazy(() => import('./components/AdminLoginModal'));
 import { hasAdminSession, adminSignOut } from './services/api';
+import { irAReservar } from './services/plataforma';
 import WhatsAppWidget from './components/WhatsAppWidget';
 import Footer from './components/Footer';
 
@@ -39,12 +40,14 @@ export default function App() {
 
   // Abrir modal de reservas genérico
   const handleOpenBooking = () => {
+    if (irAReservar(null)) return; // reserva en la plataforma (agenda unica del negocio)
     setSelectedServiceForBooking(null);
     setBookingModalOpen(true);
   };
 
   // Abrir modal de reservas con un servicio preseleccionado
   const handleSelectServiceForBooking = (service) => {
+    if (irAReservar(service)) return;
     setSelectedServiceForBooking(service);
     setBookingModalOpen(true);
   };
