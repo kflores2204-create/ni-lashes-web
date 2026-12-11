@@ -228,10 +228,11 @@ export async function fetchAvailability(targetDateStr, durationMinutes = 90) {
       const ini = toMin(time);
       const choca = booked_.some(b => ini < b.fin && b.ini < ini + dur);
       const paso = esHoy && ini <= ahora;
+      const fuera = ini < 540 || ini + dur > 1320; // local abre 9:00 y cierra 22:00
       return {
         time,
-        available: !choca && !paso,
-        reason: choca ? "Horario reservado" : paso ? "Horario pasado" : null
+        available: !choca && !paso && !fuera,
+        reason: choca ? "Horario reservado" : paso ? "Horario pasado" : fuera ? "Fuera de horario" : null
       };
     });
 
