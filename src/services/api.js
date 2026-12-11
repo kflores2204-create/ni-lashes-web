@@ -1,4 +1,5 @@
 import { supabase, isSupabaseConfigured } from './supabase';
+import { plataformaActiva, serviciosDePlataforma } from './plataforma';
 
 const API_BASE_URL = 'http://localhost:8000/api';
 
@@ -45,6 +46,13 @@ export const STANDARD_SLOTS = ["09:00", "10:30", "12:00", "14:30", "16:00", "17:
 
 // --- 1. SERVICIOS Y PRODUCTOS (CATÁLOGO) ---
 export async function fetchItems(type = null, category = null, onlyActive = false) {
+  // 0. Plataforma Confianza OS: servicios publicados en la agenda del negocio (precios con IGV)
+  if (plataformaActiva) {
+    const servicios = await serviciosDePlataforma();
+    if (type === 'product') return [];
+    return servicios.filter((s) => !category || category === 'Todos' || s.category === category);
+  }
+
   // A. Si Supabase está configurado en la nube
   if (isSupabaseConfigured() && supabase) {
     let query = supabase.from('items').select('*');
